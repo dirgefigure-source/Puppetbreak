@@ -1,0 +1,251 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/gallery.gd" id="1_gallery"]
+[ext_resource type="Script" path="res://pixelfx/nodes/pixel_fx_player.gd" id="2_player"]
+
+[node name="Gallery" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gallery")
+
+[node name="Bg" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.06, 0.085, 1)
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 14
+
+[node name="MainHBox" type="HBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="LeftPanel" type="VBoxContainer" parent="Margin/MainHBox"]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="Label" parent="Margin/MainHBox/LeftPanel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "PixelFX Godot (13 Effects)"
+
+[node name="SubHeader" type="Label" parent="Margin/MainHBox/LeftPanel"]
+modulate = Color(0.7, 0.72, 0.8, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Ported from patch-gg/pixelfx"
+
+[node name="FxList" type="ItemList" parent="Margin/MainHBox/LeftPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+allow_reselect = true
+
+[node name="RightCol" type="VBoxContainer" parent="Margin/MainHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="InfoBox" type="VBoxContainer" parent="Margin/MainHBox/RightCol"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="TitleLabel" type="Label" parent="Margin/MainHBox/RightCol/InfoBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Effect"
+
+[node name="MetaLabel" type="Label" parent="Margin/MainHBox/RightCol/InfoBox"]
+unique_name_in_owner = true
+modulate = Color(0.62, 0.78, 0.98, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "128x128"
+
+[node name="DescLabel" type="Label" parent="Margin/MainHBox/RightCol/InfoBox"]
+unique_name_in_owner = true
+modulate = Color(0.82, 0.83, 0.88, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+text = "Description"
+
+[node name="StagePanel" type="Panel" parent="Margin/MainHBox/RightCol"]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="StageBg" type="ColorRect" parent="Margin/MainHBox/RightCol/StagePanel"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.045, 0.08, 1)
+
+[node name="GroundLine" type="ColorRect" parent="Margin/MainHBox/RightCol/StagePanel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 400.0
+offset_bottom = 1.0
+color = Color(0.28, 0.3, 0.42, 0.75)
+
+[node name="PixelFxPlayer" type="Sprite2D" parent="Margin/MainHBox/RightCol/StagePanel"]
+unique_name_in_owner = true
+texture_filter = 1
+script = ExtResource("2_player")
+
+[node name="CrossH" type="ColorRect" parent="Margin/MainHBox/RightCol/StagePanel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 17.0
+offset_bottom = 1.0
+color = Color(1, 0.3, 0.7, 0.75)
+
+[node name="CrossV" type="ColorRect" parent="Margin/MainHBox/RightCol/StagePanel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 1.0
+offset_bottom = 17.0
+color = Color(1, 0.3, 0.7, 0.75)
+
+[node name="PlaybackRow" type="HBoxContainer" parent="Margin/MainHBox/RightCol"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PlayButton" type="Button" parent="Margin/MainHBox/RightCol/PlaybackRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(68, 0)
+layout_mode = 2
+text = "Pause"
+
+[node name="RestartButton" type="Button" parent="Margin/MainHBox/RightCol/PlaybackRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Restart"
+
+[node name="StepButton" type="Button" parent="Margin/MainHBox/RightCol/PlaybackRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Step +1f"
+
+[node name="TimeBar" type="ProgressBar" parent="Margin/MainHBox/RightCol/PlaybackRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+show_percentage = false
+
+[node name="TimeLabel" type="Label" parent="Margin/MainHBox/RightCol/PlaybackRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+horizontal_alignment = 2
+text = "0.00s / 1.00s"
+
+[node name="ControlsRow" type="HBoxContainer" parent="Margin/MainHBox/RightCol"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PalLbl" type="Label" parent="Margin/MainHBox/RightCol/ControlsRow"]
+layout_mode = 2
+text = "Palette:"
+
+[node name="PaletteOption" type="OptionButton" parent="Margin/MainHBox/RightCol/ControlsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ZoomLbl" type="Label" parent="Margin/MainHBox/RightCol/ControlsRow"]
+layout_mode = 2
+text = "Zoom:"
+
+[node name="ZoomOption" type="OptionButton" parent="Margin/MainHBox/RightCol/ControlsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="BgLbl" type="Label" parent="Margin/MainHBox/RightCol/ControlsRow"]
+layout_mode = 2
+text = "Bg:"
+
+[node name="BgOption" type="OptionButton" parent="Margin/MainHBox/RightCol/ControlsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="FlipCheck" type="CheckBox" parent="Margin/MainHBox/RightCol/ControlsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Flip"
+
+[node name="ActCheck" type="CheckBox" parent="Margin/MainHBox/RightCol/ControlsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "Act (3D Dummy)"
+
+[node name="OriginCheck" type="CheckBox" parent="Margin/MainHBox/RightCol/ControlsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "Origin"
+
+[node name="ExportButton" type="Button" parent="Margin/MainHBox/RightCol/ControlsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Export Sheet PNG"
+
+[node name="SlidersRow" type="HBoxContainer" parent="Margin/MainHBox/RightCol"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="LightLbl" type="Label" parent="Margin/MainHBox/RightCol/SlidersRow"]
+layout_mode = 2
+text = "Light:"
+
+[node name="LightSlider" type="HSlider" parent="Margin/MainHBox/RightCol/SlidersRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+max_value = 2.0
+step = 0.05
+value = 1.0
+
+[node name="SpeedLbl" type="Label" parent="Margin/MainHBox/RightCol/SlidersRow"]
+layout_mode = 2
+text = "Speed:"
+
+[node name="SpeedSlider" type="HSlider" parent="Margin/MainHBox/RightCol/SlidersRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+min_value = 0.25
+max_value = 2.0
+step = 0.05
+value = 1.0
+
+[node name="StatusLabel" type="Label" parent="Margin/MainHBox/RightCol/SlidersRow"]
+unique_name_in_owner = true
+modulate = Color(0.65, 0.85, 0.72, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Ready"
